@@ -53,32 +53,32 @@ export default function ContactForm() {
     }
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSuccess(false);
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
+  //   setIsSuccess(false);
 
-    const validationErrors = validateForm(formData);
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      return;
-    }
+  //   const validationErrors = validateForm(formData);
+  //   if (Object.keys(validationErrors).length > 0) {
+  //     setErrors(validationErrors);
+  //     return;
+  //   }
 
-    setErrors({});
-    setIsSubmitting(true);
+  //   setErrors({});
+  //   setIsSubmitting(true);
 
-    try {
-      // Simulate an API request
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      console.log("Form submitted:", formData);
+  //   try {
+  //     // Simulate an API request
+  //     await new Promise((resolve) => setTimeout(resolve, 1000));
+  //     console.log("Form submitted:", formData);
 
-      setIsSuccess(true);
-      setFormData(INITIAL_STATE);
-    } catch (err) {
-      setErrors({ form: "Something went wrong. Please try again." });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  //     setIsSuccess(true);
+  //     setFormData(INITIAL_STATE);
+  //   } catch (err) {
+  //     setErrors({ form: "Something went wrong. Please try again." });
+  //   } finally {
+  //     setIsSubmitting(false);
+  //   }
+  // };
 
   return (
     <div className="w-full max-w-md rounded-xl border border-zinc-800 bg-zinc-900/90 p-6 shadow-2xl sm:p-8">
@@ -188,13 +188,13 @@ export default function ContactForm() {
         </div>
 
         {/* Submit Button */}
-        <button
+        {/* <button
           type="submit"
           disabled={isSubmitting}
           className="mt-2 w-full rounded-lg bg-zinc-100 px-4 py-2.5 text-sm font-medium text-zinc-950 transition-all hover:bg-zinc-200 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSubmitting ? "Sending..." : "Send Message"}
-        </button>
+        </button> */}
       </form>
     </div>
   );
