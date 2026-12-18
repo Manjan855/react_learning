@@ -80,50 +80,50 @@ const getContactById = async (req, res) => {
 
 // @desc    Update a contact submission by ID
 // @route   PUT /api/contact/:id
-const updateContact = async (req, res) => {
-  try {
-    const { name, email, message } = req.body;
+// const updateContact = async (req, res) => {
+//   try {
+//     const { name, email, message } = req.body;
 
-    const updatedContact = await Contact.findByIdAndUpdate(
-      req.params.id,
-      { name, email, message },
-      {
-        new: true, // Return the updated document instead of the old one
-        runValidators: true, // Re-run Mongoose schema validation on update
-      },
-    );
+//     const updatedContact = await Contact.findByIdAndUpdate(
+//       req.params.id,
+//       { name, email, message },
+//       {
+//         new: true, // Return the updated document instead of the old one
+//         runValidators: true, // Re-run Mongoose schema validation on update
+//       },
+//     );
 
-    if (!updatedContact) {
-      return res.status(404).json({
-        success: false,
-        message: "Contact message not found.",
-      });
-    }
+//     if (!updatedContact) {
+//       return res.status(404).json({
+//         success: false,
+//         message: "Contact message not found.",
+//       });
+//     }
 
-    return res.json({
-      success: true,
-      message: "Message updated successfully.",
-      data: updatedContact,
-    });
-  } catch (err) {
-    if (err.name === "ValidationError") {
-      const firstError = Object.values(err.errors)[0].message;
-      return res.status(400).json({ success: false, message: firstError });
-    }
-    if (err.name === "CastError") {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid contact ID format.",
-      });
-    }
+//     return res.json({
+//       success: true,
+//       message: "Message updated successfully.",
+//       data: updatedContact,
+//     });
+//   } catch (err) {
+//     if (err.name === "ValidationError") {
+//       const firstError = Object.values(err.errors)[0].message;
+//       return res.status(400).json({ success: false, message: firstError });
+//     }
+//     if (err.name === "CastError") {
+//       return res.status(400).json({
+//         success: false,
+//         message: "Invalid contact ID format.",
+//       });
+//     }
 
-    console.error("Update error:", err);
-    return res.status(500).json({
-      success: false,
-      message: "Internal server error.",
-    });
-  }
-};
+//     console.error("Update error:", err);
+//     return res.status(500).json({
+//       success: false,
+//       message: "Internal server error.",
+//     });
+//   }
+// };
 
 // @desc    Delete a contact submission by ID
 // @route   DELETE /api/contact/:id
