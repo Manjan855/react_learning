@@ -53,32 +53,32 @@ export default function ContactForm() {
     }
   };
 
-  // const handleSubmit = async (e) => {
-  //   e.preventDefault();
-  //   setIsSuccess(false);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSuccess(false);
 
-  //   const validationErrors = validateForm(formData);
-  //   if (Object.keys(validationErrors).length > 0) {
-  //     setErrors(validationErrors);
-  //     return;
-  //   }
+    const validationErrors = validateForm(formData);
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
 
-  //   setErrors({});
-  //   setIsSubmitting(true);
+    setErrors({});
+    setIsSubmitting(true);
 
-  //   try {
-  //     // Simulate an API request
-  //     await new Promise((resolve) => setTimeout(resolve, 1000));
-  //     console.log("Form submitted:", formData);
+    try {
+      // Simulate an API request
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      console.log("Form submitted:", formData);
 
-  //     setIsSuccess(true);
-  //     setFormData(INITIAL_STATE);
-  //   } catch (err) {
-  //     setErrors({ form: "Something went wrong. Please try again." });
-  //   } finally {
-  //     setIsSubmitting(false);
-  //   }
-  // };
+      setIsSuccess(true);
+      setFormData(INITIAL_STATE);
+    } catch (err) {
+      setErrors({ form: "Something went wrong. Please try again." });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <div className="w-full max-w-md rounded-xl border border-zinc-800 bg-zinc-900/90 p-6 shadow-2xl sm:p-8">
